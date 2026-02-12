@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Open Letter Envelope</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 class="title" id="title">💌</h2>
+
+        <div class="envelope" id="envelope">
+
+            <div class="letter">
+                <p class="small">To: Crush 💖</p>
+                <h3>Dear Crush,</h3>
+                <p>
+                    “It’s true that you belong to many,
+                    yet my heart still chose only you.
+                    Was it my mistake or destiny’s fault—
+                    that question remains unanswered even today.”
+                </p>
+                <button onclick="alert('This is so surprising and shocking! I never thought you’d accept my proposal😎😍.')">Accept</button>
+            <button onclick="alert('Ouch! My love story just got a plot twist 😅. Fine, I’ll keep my genius love to myself then 😏.')">Deny</button>
+            </div>
+
+
+            <div class="back"></div>
+            <div class="left"></div>
+            <div class="right"></div>
+            <div class="bottom"></div>
+            <div class="top"></div>
+        </div>
+
+        <div class="buttons">
+            <button onclick="openLetter()">OPEN</button>
+            <button onclick="closeLetter()">CLOSE</button>
+        </div>
+
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById("envelope").classList.add("open");
+        }
+        function closeLetter() {
+            document.getElementById("envelope").classList.remove("open");
+        }
+    
+    </script>
+
+</body>
+
+</html>

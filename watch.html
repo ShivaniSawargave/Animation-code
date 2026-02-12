@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Watch</title>
+    <link rel="stylesheet" href="watch.css">
+</head>
+<body>
+    < class="container">
+        <div class="clock">
+
+            <div class="circle" id="sc" style="--clr:#84fc43;"><i></i></div>
+            <div class="circle circle2" id="mn" style="--clr:#fce943;"><i></i></div>
+            <div class="circle circle3" id="hr" style="--clr:#f51818;"><i></i></div>
+
+            <span style="--i:1;"><b>1</b></span>
+            <span style="--i:2;"><b>2</b></span>
+            <span style="--i:3;"><b>3</b></span>
+            <span style="--i:4;"><b>4</b></span>
+            <span style="--i:5;"><b>5</b></span>
+            <span style="--i:6;"><b>6</b></span>
+            <span style="--i:7;"><b>7</b></span>
+            <span style="--i:8;"><b>8</b></span>
+            <span style="--i:9;"><b>9</b></span>
+            <span style="--i:10;"><b>10</b></span>
+            <span style="--i:11;"><b>11</b></span>
+            <span style="--i:12;"><b>12</b></span>
+        </div>
+   
+
+   <!-- digital clock -->
+    <div id="time">
+        <div id="hours" style="--clr:#f51818;">00</div>
+        <div id="minutes" style="--clr:#fce943;">00</div>
+        <div id="seconds" style="--clr:#84fc43;">00</div>
+        <div id="ampm">AM</div>
+    </div>
+</div>
+    <script>
+let hr = document.querySelector('#hr');
+let mn = document.querySelector('#mn');
+let sc = document.querySelector('#sc');
+let hours = document.querySelector('#hours');
+let minutes = document.querySelector('#minutes');
+let seconds = document.querySelector('#seconds');
+let ampm = document.querySelector('#ampm');
+
+// Update the analog clock
+setInterval(() => {
+  let day = new Date();
+  let hh = day.getHours() * 30;
+  let mm = day.getMinutes() * 6;
+  let ss = day.getSeconds() * 6;
+
+  hr.style.transform = `rotateZ(${hh + (mm / 12)}deg)`;
+  mn.style.transform = `rotateZ(${mm}deg)`;
+  sc.style.transform = `rotateZ(${ss}deg)`;
+}, 1000);
+
+// Update the digital clock
+function updateTime() {
+  let currentTime = new Date();
+  let hoursValue = currentTime.getHours();
+  let mins = currentTime.getMinutes();
+  let secs = currentTime.getSeconds();
+  let ampmIndicator = hoursValue < 12 ? 'AM' : 'PM';
+
+  // Format the hours for 12-hour clock
+  hoursValue = hoursValue % 12;
+  if (hoursValue === 0) {
+    hoursValue = 12;
+  }
+
+  hours.textContent = hoursValue.toString().padStart(2, '0');
+  minutes.textContent = mins.toString().padStart(2, '0');
+  seconds.textContent = secs.toString().padStart(2, '0');
+  ampm.textContent = ampmIndicator;
+
+  setTimeout(updateTime, 1000); // update every second
+}
+
+updateTime();
+
+    </script>
+</body>
+</html>
